@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>开源与协议声明 · AgentDeck Licenses</title>
+  <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script src="../assets/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="../" data-keep-lang>
+        <img class="brand-icon" src="../assets/app-icon-512.png" alt="AgentDeck Icon" />
+        <span>AgentDeck</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../" data-keep-lang><span class="lang-zh">首页</span><span class="lang-en">Home</span></a>
+        <a href="../support/" data-keep-lang><span class="lang-zh">支持</span><span class="lang-en">Support</span></a>
+        <a href="../privacy/" data-keep-lang><span class="lang-zh">隐私</span><span class="lang-en">Privacy</span></a>
+        <a href="../terms/" data-keep-lang><span class="lang-zh">条款</span><span class="lang-en">Terms</span></a>
+        <button type="button" class="lang-btn" id="lang-toggle">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-wrap">
+    <span class="doc-badge">LICENSES &amp; STANDARDS</span>
+    <h1 class="lang-zh">开源组件与开放协议声明</h1>
+    <h1 class="lang-en">Open Standards &amp; Component Notices</h1>
+    <div class="doc-meta">
+      <span class="lang-zh">AgentDeck iOS 客户端零第三方闭源依赖，完全基于系统原生框架构建</span>
+      <span class="lang-en">AgentDeck for iOS contains zero closed-source third-party SDKs and builds directly on Apple system frameworks</span>
+    </div>
+
+    <div class="clause">
+      <h2>Apple System Frameworks</h2>
+      <p class="lang-zh">加密通信、网络发现、云同步与语音识别均基于 Apple 原生框架构建：<code>SwiftUI</code>、<code>CryptoKit</code>（X25519 / HKDF-SHA256 / AES-256-GCM）、<code>Network.framework</code>、<code>CloudKit</code>、<code>Speech</code> 与 <code>AVFoundation</code>。</p>
+      <p class="lang-en">Built natively upon Apple system frameworks including <code>SwiftUI</code>, <code>CryptoKit</code>, <code>Network.framework</code>, <code>CloudKit</code>, <code>Speech</code>, and <code>AVFoundation</code>.</p>
+    </div>
+
+    <div class="clause">
+      <h2>Model Context Protocol (MCP) &amp; MCP Apps Extension</h2>
+      <p class="lang-zh">电脑端 Antigravity 插件配对面板基于开放的 Model Context Protocol 及 <code>@modelcontextprotocol/ext-apps</code>（Apache License 2.0 / MIT）规范实现本地自包含沙箱界面渲染。</p>
+      <p class="lang-en">The desktop Antigravity pairing panel implements the open Model Context Protocol and bundles <code>@modelcontextprotocol/ext-apps</code> (Apache-2.0 / MIT) for self-contained local UI rendering.</p>
+    </div>
+
+    <div class="clause">
+      <h2>Agent Client Protocol (ACP v1)</h2>
+      <p class="lang-zh">任务流式消息与交互式权限请求编解码兼容开放的 Agent Client Protocol（ACP v1 JSON-RPC 2.0）规范。</p>
+      <p class="lang-en">Streaming session updates and permission request structures are compatible with the open Agent Client Protocol (ACP v1 JSON-RPC 2.0) specification.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Xinyu Guo. AgentDeck.</div>
+      <div class="footer-links">
+        <a href="../" data-keep-lang><span class="lang-zh">首页</span><span class="lang-en">Home</span></a>
+        <a href="../support/" data-keep-lang><span class="lang-zh">支持</span><span class="lang-en">Support</span></a>
+        <a href="../privacy/" data-keep-lang><span class="lang-zh">隐私</span><span class="lang-en">Privacy</span></a>
+        <a href="../terms/" data-keep-lang><span class="lang-zh">条款</span><span class="lang-en">Terms</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

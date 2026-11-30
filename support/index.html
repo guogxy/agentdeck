@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>技术支持 · AgentDeck Support</title>
+  <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script src="../assets/site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="../" data-keep-lang>
+        <img class="brand-icon" src="../assets/app-icon-512.png" alt="AgentDeck Icon" />
+        <span>AgentDeck</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../" data-keep-lang><span class="lang-zh">首页</span><span class="lang-en">Home</span></a>
+        <a class="active" href="./" data-keep-lang><span class="lang-zh">支持</span><span class="lang-en">Support</span></a>
+        <a href="../privacy/" data-keep-lang><span class="lang-zh">隐私</span><span class="lang-en">Privacy</span></a>
+        <a href="../terms/" data-keep-lang><span class="lang-zh">条款</span><span class="lang-en">Terms</span></a>
+        <button type="button" class="lang-btn" id="lang-toggle">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-wrap">
+    <span class="doc-badge">SUPPORT · v2.0.0</span>
+    <h1 class="lang-zh">技术支持与使用帮助</h1>
+    <h1 class="lang-en">Technical Support &amp; Help</h1>
+    <div class="doc-meta">
+      <span class="lang-zh">更新时间：2026-11-30 · 适用于 AgentDeck iOS / iPadOS 及 Antigravity 内置插件</span>
+      <span class="lang-en">Last updated: 2026-11-30 · Applies to AgentDeck for iOS / iPadOS &amp; Antigravity Plugin</span>
+    </div>
+
+    <div class="highlight-box">
+      <h2 class="lang-zh">需要进一步帮助？</h2>
+      <h2 class="lang-en">Need Direct Assistance?</h2>
+      <p class="lang-zh" style="margin: 0 0 12px; color: var(--muted); font-size: 14.5px;">
+        如在使用、配对或跨网连接过程中遇到任何问题，欢迎发送邮件联系我们。为便于快速定位，建议在邮件中附上：设备型号、iOS 系统版本、电脑 macOS 版本与复现步骤。
+      </p>
+      <p class="lang-en" style="margin: 0 0 12px; color: var(--muted); font-size: 14.5px;">
+        If you run into pairing, sync, or notification issues, feel free to email us with your iPhone/iPad model, iOS version, macOS version, and steps to reproduce.
+      </p>
+      <a class="btn btn-primary" href="mailto:guogxy@hotmail.com?subject=AgentDeck%20Support">
+        <span>guogxy@hotmail.com</span>
+      </a>
+    </div>
+
+    <div class="compat-grid">
+      <div class="compat-item">
+        <strong class="lang-zh">移动端要求</strong>
+        <strong class="lang-en">Mobile Requirements</strong>
+        <span class="lang-zh">iPhone 或 iPad，运行 iOS / iPadOS 18.0 及以上版本</span>
+        <span class="lang-en">iPhone or iPad running iOS / iPadOS 18.0 or later</span>
+      </div>
+      <div class="compat-item">
+        <strong class="lang-zh">电脑端要求</strong>
+        <strong class="lang-en">Desktop Requirements</strong>
+        <span class="lang-zh">macOS 14.0 及以上，安装官方 Antigravity 应用并启用 AgentDeck 插件</span>
+        <span class="lang-en">macOS 14.0+ with Antigravity desktop app and AgentDeck plugin enabled</span>
+      </div>
+      <div class="compat-item">
+        <strong class="lang-zh">跨网同步要求</strong>
+        <strong class="lang-en">Out-of-Home Sync</strong>
+        <span class="lang-zh">手机与 Mac 登录同一 Apple 账号并开启 iCloud 云盘，或可选安装 Tailscale</span>
+        <span class="lang-en">Same Apple ID signed into iCloud on both devices, or optional Tailscale</span>
+      </div>
+      <div class="compat-item">
+        <strong class="lang-zh">离线演示模式</strong>
+        <strong class="lang-en">Offline Sandbox</strong>
+        <span class="lang-zh">未绑定电脑时默认激活内置沙箱，可完整体验所有交互流程</span>
+        <span class="lang-en">Built-in interactive sandbox activates automatically before pairing</span>
+      </div>
+    </div>
+
+    <div class="clause">
+      <h2 class="lang-zh">01 · 如何免安装电脑软件完成首次配对？</h2>
+      <h2 class="lang-en">01 · How do I pair without installing standalone Mac software?</h2>
+      <p class="lang-zh">在电脑端打开 Antigravity，启用 AgentDeck 插件后点击左侧边栏的「手机配对」图标（或在任意会话输入 <code>/mobile-remote</code>）。打开手机端 AgentDeck，进入「主机与配对」点击「扫描 Antigravity 侧边栏二维码」即可在 1 秒内完成端到端加密绑定。</p>
+      <p class="lang-en">Open Antigravity on your Mac, enable the AgentDeck plugin, and click "手机配对" (Mobile Pairing) in the left sidebar (or type <code>/mobile-remote</code>). On your iPhone, go to Hosts &amp; Pairing and scan the QR code.</p>
+    </div>
+
+    <div class="clause">
+      <h2 class="lang-zh">02 · 出门在外使用蜂窝网络如何连接家里的电脑？</h2>
+      <h2 class="lang-en">02 · How does out-of-home cellular connectivity work?</h2>
+      <p class="lang-zh">建议出门前在电脑侧边栏「手机配对」面板中保持开启「防止电脑自动休眠」与「开启苹果 iCloud 跨网加密通道」。当你离开家庭无线网时：</p>
+      <ul class="lang-zh">
+        <li><strong>自动跨网同步</strong>：只要手机与电脑登录同一个 Apple 账号，应用会自动切换至「iCloud 跨网加密云通道」，继续同步会话进度与下发新任务；</li>
+        <li><strong>官方网页兜底</strong>：你也可以随时点击底部第二个标签页「Antigravity 远程」，使用「系统安全登录」通过 Google 账号访问官方远程工作台；</li>
+        <li><strong>高频流式进阶</strong>：若希望在外网也保持毫秒级长连接流式推送，可在双端登录同一个免费 Tailscale 账号。</li>
+      </ul>
+      <p class="lang-en">Keep "Prevent Mac Sleep" and "Apple iCloud Encrypted Relay" enabled in the Antigravity sidebar before leaving home. When away from Wi-Fi, AgentDeck automatically switches to encrypted iCloud envelopes (or your optional Tailscale IP), and Tab 2 provides instant access to the official Antigravity web portal via SFSafariViewController.</p>
+    </div>
+
+    <div class="clause">
+      <h2 class="lang-zh">03 · 如何配置锁屏完成提醒与点击通知直跳？</h2>
+      <h2 class="lang-en">03 · How do I set up lock-screen push notifications?</h2>
+      <p class="lang-zh">推荐使用免费的 Bark 应用：在 iPhone 安装 Bark 复制你的专属推送链接或设备密钥，填入 AgentDeck「主机与配对 → 零服务器通知推送」并点击「保存并发送测试通知」。测试成功后，电脑插件会在任务完成时直接推送脱敏标题，点击通知横幅即可直达对应会话。</p>
+      <p class="lang-en">Install Bark (or ntfy) on your iPhone, paste your endpoint key into "Hosts &amp; Pairing → Zero-Server Push", and tap "Save &amp; Send Test". Your Mac plugin will notify your lock screen upon task completion or pending approval with a direct session deep link.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Xinyu Guo. AgentDeck.</div>
+      <div class="footer-links">
+        <a href="../" data-keep-lang><span class="lang-zh">首页</span><span class="lang-en">Home</span></a>
+        <a href="../privacy/" data-keep-lang><span class="lang-zh">隐私</span><span class="lang-en">Privacy</span></a>
+        <a href="../terms/" data-keep-lang><span class="lang-zh">条款</span><span class="lang-en">Terms</span></a>
+        <a href="../licenses/" data-keep-lang><span class="lang-zh">许可</span><span class="lang-en">Licenses</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
