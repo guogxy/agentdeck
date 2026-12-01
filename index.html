@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh">
+<html lang="zh-CN" data-lang="zh" data-ui-lang="zh">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AgentDeck — 端到端加密的 AI 编程移动远程控制台</title>
-  <meta name="description" content="零服务器、免独立电脑软件、端到端加密的 AI 编程助手移动远程控制台。支持局域网毫秒直连、苹果 iCloud 跨网加密云同步与 Antigravity 官方远程网页兜底。" />
+  <title>AgentDeck — End-to-End Encrypted AI Coding Remote Console</title>
+  <meta name="description" content="Zero-server, plugin-native, end-to-end encrypted mobile remote console for AI coding agents. Localized in 9 languages with 1-line Mac plugin setup and Apple iCloud E2EE sync." />
   <link rel="icon" type="image/png" href="assets/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/i18n.js"></script>
   <script src="assets/site.js"></script>
 </head>
 <body>
@@ -18,19 +19,21 @@
         <span>AgentDeck</span>
       </a>
       <nav class="nav-links">
-        <a class="hide-mobile" href="#capabilities">
-          <span class="lang-zh">功能</span><span class="lang-en">Capabilities</span>
-        </a>
-        <a class="hide-mobile" href="#channels">
-          <span class="lang-zh">三通道架构</span><span class="lang-en">Architecture</span>
-        </a>
-        <a href="support/" data-keep-lang>
-          <span class="lang-zh">支持</span><span class="lang-en">Support</span>
-        </a>
-        <a href="privacy/" data-keep-lang>
-          <span class="lang-zh">隐私</span><span class="lang-en">Privacy</span>
-        </a>
-        <button type="button" class="lang-btn" id="lang-toggle">EN</button>
+        <a class="hide-mobile" href="#capabilities" data-i18n="nav.cap">功能</a>
+        <a class="hide-mobile" href="#channels" data-i18n="nav.arch">三通道架构</a>
+        <a href="support/" data-keep-lang data-i18n="nav.support">支持</a>
+        <a href="privacy/" data-keep-lang data-i18n="nav.privacy">隐私</a>
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="zh">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+        </select>
       </nav>
     </div>
   </header>
@@ -40,56 +43,47 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="kicker">
-            <span class="lang-zh">iPhone · iPad · Antigravity 内置插件</span>
-            <span class="lang-en">iPhone · iPad · Antigravity Native Plugin</span>
+          <div class="kicker" data-i18n="hero.kicker">iPhone · iPad · Antigravity 内置插件</div>
+
+          <h1>
+            <span data-i18n="hero.h1a">把桌面 AI 编程工作台，</span>
+            <span class="accent" data-i18n="hero.h1b">装进口袋端到端掌控。</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            无需购买域名或租用中继服务器，无需安装独立电脑后台软件。一行命令启用电脑端 Antigravity 内置插件，在家走局域网毫秒直连，出门在外自动切换苹果官方 iCloud 私有云跨网收发任务。
+          </p>
+
+          <div class="install-wrap">
+            <div class="install-caption" data-i18n="hero.installLabel">电脑端免编译一行安装（支持 Apple 芯片与 Intel）：</div>
+            <div class="install-box">
+              <span class="install-prompt">$</span>
+              <code>curl -fsSL https://guogxy.github.io/agentdeck/install.sh | bash</code>
+              <button type="button" class="copy-cmd-btn" data-copy-install data-i18n="hero.copy">复制命令</button>
+            </div>
           </div>
 
-          <h1 class="lang-zh">
-            把桌面 AI 编程工作台，
-            <span class="accent">装进口袋端到端掌控。</span>
-          </h1>
-          <h1 class="lang-en">
-            Your Desktop AI Coding Agents,
-            <span class="accent">In Your Pocket, End-to-End Encrypted.</span>
-          </h1>
-
-          <p class="hero-lead lang-zh">
-            无需购买域名或租用中继服务器，无需安装独立电脑后台软件。直接在电脑端 Antigravity 启用内置插件扫码绑定，在家里走局域网毫秒直连，出门在外自动切换苹果官方 iCloud 私有云跨网收发任务。
-          </p>
-          <p class="hero-lead lang-en">
-            No relay servers, no domain fees, and no standalone desktop daemon required. Pair directly with the built-in Antigravity plugin via QR code—enjoy sub-millisecond LAN streaming at home and automatic Apple iCloud encrypted sync on cellular.
-          </p>
-
           <div class="cta-row">
-            <a class="btn btn-primary" href="#channels">
-              <span class="lang-zh">了解全场景跨网原理</span>
-              <span class="lang-en">Explore Connectivity</span>
-            </a>
-            <a class="btn btn-secondary" href="support/" data-keep-lang>
-              <span class="lang-zh">三步上手与技术支持</span>
-              <span class="lang-en">Quick Start &amp; Support</span>
-            </a>
+            <a class="btn btn-primary" href="#channels" data-i18n="hero.cta1">了解全场景跨网原理</a>
+            <a class="btn btn-secondary" href="support/" data-keep-lang data-i18n="hero.cta2">三步上手与技术支持</a>
           </div>
 
           <div class="status-line">
             <span class="status-dot"></span>
-            <span class="lang-zh">支持 iOS / iPadOS 18 及以上 · 零自建服务器 · 零第三方追踪 SDK</span>
-            <span class="lang-en">Built for iOS &amp; iPadOS 18+ · Zero Relay Servers · Zero Third-Party Trackers</span>
+            <span data-i18n="hero.status">支持 iOS / iPadOS 18+ · 9 国语言本地化 · 零自建服务器 · 零追踪 SDK</span>
           </div>
         </div>
 
         <div class="hero-visual">
           <div class="console-frame">
-            <img src="assets/shot-icloud.png" alt="AgentDeck iPhone 实时跨网同步看板" />
+            <img src="assets/shot-icloud.png" alt="AgentDeck iPhone Preview" />
             <div class="telemetry-chip top-left">
               <span class="mono-label">CIPHER SUITE</span>
               <strong>X25519 + AES-256-GCM</strong>
             </div>
             <div class="telemetry-chip bottom-right">
               <span class="mono-label">OUTDOOR FAILOVER</span>
-              <strong class="lang-zh">iCloud 加密云已就绪</strong>
-              <strong class="lang-en">iCloud Relay Ready</strong>
+              <strong data-i18n="hero.outdoor">iCloud 加密云已就绪</strong>
             </div>
           </div>
         </div>
@@ -100,62 +94,46 @@
     <section class="section" id="capabilities">
       <div class="container">
         <div class="section-head">
-          <div class="kicker">
-            <span class="lang-zh">核心设计</span><span class="lang-en">Core Capabilities</span>
-          </div>
-          <h2 class="lang-zh">克制、可靠，专为移动掌控代码而生。</h2>
-          <h2 class="lang-en">Engineered for Calm, High-Trust Mobile Command.</h2>
-          <p class="lang-zh">从口述派发新需求、实时阅读推理链，到审阅每一行增删差异与接收锁屏提醒，所有能力原生构建于 Swift 6 与 Apple CryptoKit 之上。</p>
-          <p class="lang-en">From voice-dictated prompts and live reasoning streams to line-by-line diff inspection and lock-screen deep links, built natively on Swift 6 and Apple CryptoKit.</p>
+          <div class="kicker" data-i18n="cap.kicker">核心设计</div>
+          <h2 data-i18n="cap.h2">克制、可靠，专为移动掌控代码而生。</h2>
+          <p data-i18n="cap.sub">从口述派发新需求、实时阅读推理链，到审阅每一行增删差异与接收锁屏提醒，原生构建于 Swift 6 与 Apple CryptoKit 之上。</p>
         </div>
 
         <div class="grid-6">
           <article class="cap-card">
             <span class="num-pill">01</span>
-            <h3 class="lang-zh">免独立电脑软件</h3>
-            <h3 class="lang-en">Plugin-Native on Mac</h3>
-            <p class="lang-zh">依托 Antigravity 官方插件与侧边栏面板机制运行，随桌面应用自动启停，单实例端口协调，告别繁琐的第三方后台守护软件。</p>
-            <p class="lang-en">Runs directly inside Antigravity via its native plugin &amp; sidebar panel architecture—auto-managed with single-instance port coordination.</p>
+            <h3 data-i18n="cap.1.t">一行命令免装独立软件</h3>
+            <p data-i18n="cap.1.d">直接运行在 Antigravity 官方插件与侧边栏面板体系内，一行终端命令 3 秒部署，随桌面应用自动启停。</p>
           </article>
 
           <article class="cap-card">
             <span class="num-pill">02</span>
-            <h3 class="lang-zh">苹果 iCloud 跨网加密通道</h3>
-            <h3 class="lang-en">Apple iCloud Encrypted Relay</h3>
-            <p class="lang-zh">出门切至蜂窝网络且未开异地组网时，只需登录同一苹果账号，即可通过 iCloud 私有云自动收发加密信封，无需花一分钱买服务器。</p>
-            <p class="lang-en">Step outside onto 5G without VPN setup: devices signed into the same Apple ID seamlessly exchange AES-256-GCM envelopes via iCloud.</p>
+            <h3 data-i18n="cap.2.t">苹果 iCloud 跨网加密通道</h3>
+            <p data-i18n="cap.2.d">出门切至蜂窝网络且未装组网工具时，登录同一苹果账号即可通过 iCloud 自动收发 AES-256-GCM 加密信封。</p>
           </article>
 
           <article class="cap-card">
             <span class="num-pill">03</span>
-            <h3 class="lang-zh">官方远程网页无缝兜底</h3>
-            <h3 class="lang-en">Official Web Remote Fallback</h3>
-            <p class="lang-zh">底部独立标签页集成 Antigravity 官方远程网页入口与系统安全浏览器通行密钥免密登录，随时兜底访问完整云端界面。</p>
-            <p class="lang-en">Dedicated tab embeds the official Antigravity remote web portal with in-app SFSafariViewController passkey sign-in whenever needed.</p>
+            <h3 data-i18n="cap.3.t">官方远程网页无缝兜底</h3>
+            <p data-i18n="cap.3.d">底部独立标签页集成 Antigravity 官方远程网页入口与系统安全浏览器通行密钥免密登录，随时兜底访问云端界面。</p>
           </article>
 
           <article class="cap-card">
             <span class="num-pill">04</span>
-            <h3 class="lang-zh">原生声波语音派活</h3>
-            <h3 class="lang-en">Live Waveform Voice Dispatch</h3>
-            <p class="lang-zh">基于系统语音识别与实时音频电平采样驱动 14 柱声波律动，在通勤或散步途中动动嘴即可向桌面工作区派发新开发任务。</p>
-            <p class="lang-en">14-bar live audio waveform powered by native speech recognition lets you dictate complex engineering tasks while away from your desk.</p>
+            <h3 data-i18n="cap.4.t">多语种声波语音派活</h3>
+            <p data-i18n="cap.4.d">自适应当前系统语言的原生语音识别与 14 柱实时声波律动，在通勤或散步途中动动嘴即可派发新开发任务。</p>
           </article>
 
           <article class="cap-card">
             <span class="num-pill">05</span>
-            <h3 class="lang-zh">双栏行号代码差异审阅</h3>
-            <h3 class="lang-en">Native Unified Diff Reviewer</h3>
-            <p class="lang-zh">专为小屏打磨的双栏行号与增删行高亮视图，清晰展示每个工具调用修改的文件路径、新增行数与上下文切片。</p>
-            <p class="lang-en">Purpose-built mobile diff sheet with dual line numbers, hunk headers, and crisp syntax-friendly addition/deletion highlights.</p>
+            <h3 data-i18n="cap.5.t">双栏行号代码差异审阅</h3>
+            <p data-i18n="cap.5.d">专为小屏打磨的双栏行号与增删行高亮视图，清晰展示每个工具调用修改的文件路径、新增行数与上下文切片。</p>
           </article>
 
           <article class="cap-card">
             <span class="num-pill">06</span>
-            <h3 class="lang-zh">零服务器锁屏推送直跳</h3>
-            <h3 class="lang-en">Zero-Server Lock-Screen Push</h3>
-            <p class="lang-zh">支持 Bark、ntfy 与通用 Webhook，任务完成或等待确认时脱敏唤醒手机锁屏，点击通知横幅即可通过深链直达对应会话。</p>
-            <p class="lang-en">Direct Bark, ntfy, and Webhook integration wakes your lock screen with zero source code exposure and deep-links straight into the session.</p>
+            <h3 data-i18n="cap.6.t">零服务器锁屏推送直跳</h3>
+            <p data-i18n="cap.6.d">支持 Bark、ntfy 与通用 Webhook，任务完成或等待确认时脱敏唤醒手机锁屏，点击横幅即可直达对应会话。</p>
           </article>
         </div>
       </div>
@@ -165,38 +143,28 @@
     <section class="section" id="channels">
       <div class="container">
         <div class="section-head">
-          <div class="kicker">
-            <span class="lang-zh">三层连接架构</span><span class="lang-en">Three-Tier Connectivity</span>
-          </div>
-          <h2 class="lang-zh">在家极速流式，出门自动兜底。</h2>
-          <h2 class="lang-en">Instant on Wi-Fi. Resilient Anywhere Else.</h2>
-          <p class="lang-zh">一次光学扫码完成密钥绑定后，AgentDeck 会在前后台自动探测网络环境，在三条安全通道间平滑切换。</p>
-          <p class="lang-en">Scan the pairing QR once. AgentDeck continuously negotiates the fastest reachable encrypted path without manual intervention.</p>
+          <div class="kicker" data-i18n="arch.kicker">三层连接架构</div>
+          <h2 data-i18n="arch.h2">在家极速流式，出门自动兜底。</h2>
+          <p data-i18n="arch.sub">一次光学扫码完成密钥绑定后，AgentDeck 会在前后台自动探测网络环境，在三条安全通道间平滑切换。</p>
         </div>
 
         <div class="channel-grid">
           <div class="channel-card">
             <span class="channel-tag">CHANNEL A · LAN / TAILSCALE</span>
-            <h3 class="lang-zh">局域网与异地私网直连</h3>
-            <h3 class="lang-en">Direct Encrypted WebSocket</h3>
-            <p class="lang-zh">同无线网下通过苹果 Bonjour 自动发现并建立点对点加密套接字连接，毫秒级流式同步思考过程、工具卡片与代码变更；亦自动识别本机 Tailscale 地址。</p>
-            <p class="lang-en">Auto-discovers your Mac via Apple Bonjour over local Wi-Fi (plus optional Tailscale IP) for sub-millisecond bidirectional encrypted streaming.</p>
+            <h3 data-i18n="arch.a.t">局域网与异地私网直连</h3>
+            <p data-i18n="arch.a.d">同无线网下通过苹果 Bonjour 自动发现并建立点对点加密连接，毫秒级流式同步思考过程、工具卡片与代码变更；亦兼容 Tailscale。</p>
           </div>
 
           <div class="channel-card">
             <span class="channel-tag">CHANNEL B · APPLE ICLOUD SYNC</span>
-            <h3 class="lang-zh">苹果 iCloud 私有云跨网同步</h3>
-            <h3 class="lang-en">Apple iCloud Private Relay</h3>
-            <p class="lang-zh">走出家门切至蜂窝网络时自动接管：电脑端将会话快照封入 AES-256-GCM 密文信封同步至你的个人 iCloud，手机下发任务则采用一次性椭圆曲线前向保密加密。</p>
-            <p class="lang-en">Automatically activates when LAN is unreachable: snapshots and forward-secret ECDH commands sync across your personal iCloud account as opaque ciphertext.</p>
+            <h3 data-i18n="arch.b.t">苹果 iCloud 私有云跨网同步</h3>
+            <p data-i18n="arch.b.d">走出家门切至蜂窝网络时自动接管：会话快照与一次性椭圆曲线前向保密指令均以密文信封同步，光学密钥永不上云。</p>
           </div>
 
           <div class="channel-card">
             <span class="channel-tag">CHANNEL C · OFFICIAL WEB PORTAL</span>
-            <h3 class="lang-zh">官方远程网页安全通道</h3>
-            <h3 class="lang-en">Official Web Remote Portal</h3>
-            <p class="lang-zh">底部「Antigravity 远程」标签页随时提供官方远程网页入口，内置系统级安全浏览器一键复用现有 Google 登录态与面容通行密钥。</p>
-            <p class="lang-en">Switch to the built-in Remote tab anytime to access Antigravity's web portal with native system browser passkey and Google session support.</p>
+            <h3 data-i18n="arch.c.t">官方远程网页安全通道</h3>
+            <p data-i18n="arch.c.d">底部「远程」标签页随时提供官方远程网页入口，内置系统级安全浏览器一键复用现有 Google 登录态与面容通行密钥。</p>
           </div>
         </div>
       </div>
@@ -206,52 +174,43 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <div class="kicker">
-            <span class="lang-zh">真实界面预览</span><span class="lang-en">Interface Preview</span>
-          </div>
-          <h2 class="lang-zh">每一处细节，清晰可读。</h2>
-          <h2 class="lang-en">Clarity Across Every Workflow.</h2>
+          <div class="kicker" data-i18n="shots.kicker">真实界面预览</div>
+          <h2 data-i18n="shots.h2">每一处细节，清晰可读。</h2>
         </div>
 
         <div class="shots-grid">
           <div class="shot-item">
             <div class="shot-frame">
-              <img src="assets/shot-board.png" alt="原生代码差异审阅器" />
+              <img src="assets/shot-board.png" alt="Code Diff Review" />
             </div>
             <div class="shot-caption">
               <span>01</span>
-              <strong class="lang-zh">双栏行号代码差异审阅</strong>
-              <strong class="lang-en">Native Unified Diff Reviewer</strong>
+              <strong data-i18n="shots.1">双栏行号代码差异审阅</strong>
             </div>
           </div>
 
           <div class="shot-item">
             <div class="shot-frame">
-              <img src="assets/shot-voice.png" alt="原生声波语音派活" />
+              <img src="assets/shot-voice.png" alt="Waveform Voice Dictation" />
             </div>
             <div class="shot-caption">
               <span>02</span>
-              <strong class="lang-zh">14 柱声波实时语音派活</strong>
-              <strong class="lang-en">14-Bar Waveform Voice Dispatch</strong>
+              <strong data-i18n="shots.2">14 柱声波实时语音派活</strong>
             </div>
           </div>
 
           <div class="shot-item">
             <div class="shot-frame">
-              <img src="assets/shot-about.png" alt="关于与三通道原理说明" />
+              <img src="assets/shot-about.png" alt="Security Architecture" />
             </div>
             <div class="shot-caption">
               <span>03</span>
-              <strong class="lang-zh">架构透明与安全承诺</strong>
-              <strong class="lang-en">Transparent Security Architecture</strong>
+              <strong data-i18n="shots.3">架构透明与安全承诺</strong>
             </div>
           </div>
         </div>
 
-        <p class="honest-note">
-          <span class="lang-zh">实际运行界面截图 · 未配对电脑时亦内置完整离线交互沙箱供开箱体验</span>
-          <span class="lang-en">Actual iOS app screenshots · Includes a built-in interactive offline sandbox when unpaired</span>
-        </p>
+        <p class="honest-note" data-i18n="shots.note">实际运行界面截图 · 支持简中 / 繁中 / 英 / 日 / 西 / 意 / 法 / 德 / 葡 9 种语言，未配对时内置完整离线交互沙箱</p>
       </div>
     </section>
 
@@ -260,48 +219,35 @@
       <div class="container">
         <div class="privacy-banner">
           <div>
-            <h3 class="lang-zh">默认保护隐私，代码只属于你自己。</h3>
-            <h3 class="lang-en">Private by Default. Your Code Stays Yours.</h3>
-            <p class="lang-zh">光学配对密钥仅保存在你的手机与电脑本地，永不上传云端。无开发者中继服务器、无注册登录、无广告追踪、无第三方统计 SDK。</p>
-            <p class="lang-en">Optical pairing secrets remain strictly on your devices. Zero developer servers, zero account sign-ups, zero ads, and zero analytics SDKs.</p>
+            <h3 data-i18n="priv.h3">默认保护隐私，代码只属于你自己。</h3>
+            <p data-i18n="priv.p">光学配对密钥仅保存在你的手机与电脑本地，永不上传云端。无开发者中继服务器、无注册登录、无广告追踪、无第三方统计 SDK。</p>
           </div>
-          <a class="btn btn-secondary" href="privacy/" data-keep-lang>
-            <span class="lang-zh">阅读完整隐私政策 →</span>
-            <span class="lang-en">Read Privacy Policy →</span>
-          </a>
+          <a class="btn btn-secondary" href="privacy/" data-keep-lang data-i18n="priv.btn">阅读完整隐私政策 →</a>
         </div>
 
         <div class="dir-grid">
           <a class="dir-card" href="support/" data-keep-lang>
             <span class="dir-num">01</span>
-            <strong class="lang-zh">技术支持</strong>
-            <strong class="lang-en">Support</strong>
-            <span class="lang-zh">配对排查、常见问题与反馈邮箱</span>
-            <span class="lang-en">Setup guide, troubleshooting &amp; contact</span>
+            <strong data-i18n="dir.1.t">技术支持</strong>
+            <span data-i18n="dir.1.d">一行安装、配对排查与反馈邮箱</span>
           </a>
 
           <a class="dir-card" href="privacy/" data-keep-lang>
             <span class="dir-num">02</span>
-            <strong class="lang-zh">隐私政策</strong>
-            <strong class="lang-en">Privacy Policy</strong>
-            <span class="lang-zh">权限说明、加密机制与零收集声明</span>
-            <span class="lang-en">Permissions, encryption &amp; zero-collection</span>
+            <strong data-i18n="dir.2.t">隐私政策</strong>
+            <span data-i18n="dir.2.d">权限说明、加密机制与零收集声明</span>
           </a>
 
           <a class="dir-card" href="terms/" data-keep-lang>
             <span class="dir-num">03</span>
-            <strong class="lang-zh">使用条款</strong>
-            <strong class="lang-en">Terms of Use</strong>
-            <span class="lang-zh">软件使用范围与安全责任说明</span>
-            <span class="lang-en">Usage scope &amp; operational responsibility</span>
+            <strong data-i18n="dir.3.t">使用条款</strong>
+            <span data-i18n="dir.3.d">软件使用范围与安全责任说明</span>
           </a>
 
           <a class="dir-card" href="licenses/" data-keep-lang>
             <span class="dir-num">04</span>
-            <strong class="lang-zh">开源与协议声明</strong>
-            <strong class="lang-en">Licenses</strong>
-            <span class="lang-zh">标准协议兼容与系统框架致谢</span>
-            <span class="lang-en">Open standards &amp; framework notices</span>
+            <strong data-i18n="dir.4.t">开源与协议声明</strong>
+            <span data-i18n="dir.4.d">标准协议兼容与系统框架致谢</span>
           </a>
         </div>
       </div>
@@ -310,12 +256,12 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© 2026 Xinyu Guo. AgentDeck v2.0.</div>
+      <div>© 2026 Xinyu Guo. AgentDeck v2.1.</div>
       <div class="footer-links">
-        <a href="support/" data-keep-lang><span class="lang-zh">支持</span><span class="lang-en">Support</span></a>
-        <a href="privacy/" data-keep-lang><span class="lang-zh">隐私</span><span class="lang-en">Privacy</span></a>
-        <a href="terms/" data-keep-lang><span class="lang-zh">条款</span><span class="lang-en">Terms</span></a>
-        <a href="licenses/" data-keep-lang><span class="lang-zh">许可</span><span class="lang-en">Licenses</span></a>
+        <a href="support/" data-keep-lang data-i18n="nav.support">支持</a>
+        <a href="privacy/" data-keep-lang data-i18n="nav.privacy">隐私</a>
+        <a href="terms/" data-keep-lang data-i18n="nav.terms">条款</a>
+        <a href="licenses/" data-keep-lang data-i18n="nav.licenses">许可</a>
         <a href="mailto:guogxy@hotmail.com">guogxy@hotmail.com</a>
       </div>
     </div>

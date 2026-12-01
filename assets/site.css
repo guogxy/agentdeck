@@ -129,6 +129,83 @@ html[data-lang="en"] .lang-zh {
   background: rgba(92, 225, 230, 0.09);
 }
 
+.lang-select {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 22, 42, 0.92);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.16s ease;
+}
+
+.lang-select:hover,
+.lang-select:focus {
+  border-color: var(--cyan);
+}
+
+/* 1-Line Terminal Install Bar */
+.install-wrap {
+  margin: 0 0 24px;
+  max-width: 560px;
+}
+
+.install-caption {
+  font-size: 12px;
+  color: var(--cyan);
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.install-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 15px;
+  border-radius: 12px;
+  background: rgba(8, 13, 28, 0.92);
+  border: 1px solid rgba(92, 225, 230, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.install-prompt {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--cyan);
+  user-select: none;
+}
+
+.install-box code {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: #e2e8f0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.copy-cmd-btn {
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(92, 225, 230, 0.35);
+  background: rgba(92, 225, 230, 0.14);
+  color: var(--cyan);
+  transition: background 0.15s ease;
+}
+
+.copy-cmd-btn:hover {
+  background: rgba(92, 225, 230, 0.24);
+}
+
 /* Hero Section */
 .hero {
   padding: 76px 0 64px;
