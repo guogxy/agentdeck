@@ -1,5 +1,5 @@
 (function () {
-  var SUPPORTED = ["zh", "zh-Hant", "en", "ja", "es", "it", "fr", "de", "pt"];
+  var SUPPORTED = ["zh", "zh-Hant", "en", "fr", "it", "es", "de", "ru", "ja", "ko", "pt"];
   var INSTALL_CMD = "curl -fsSL https://guogxy.github.io/agentdeck/install.sh | bash";
 
   function normalizeLang(raw) {
@@ -15,6 +15,8 @@
     if (low.indexOf("fr") === 0) return "fr";
     if (low.indexOf("de") === 0) return "de";
     if (low.indexOf("pt") === 0) return "pt";
+    if (low.indexOf("ru") === 0) return "ru";
+    if (low.indexOf("ko") === 0) return "ko";
     if (low.indexOf("en") === 0) return "en";
     return null;
   }
@@ -60,6 +62,29 @@
         }
       }
     }
+
+      var noticeEl = document.getElementById("doc-fallback-notice");
+      var docWrap = document.querySelector(".doc-wrap");
+      if (docWrap) {
+        if (!noticeEl) {
+          noticeEl = document.createElement("div");
+          noticeEl.id = "doc-fallback-notice";
+          noticeEl.className = "doc-fallback-notice";
+          var metaEl = docWrap.querySelector(".doc-meta");
+          if (metaEl && metaEl.parentNode) {
+            metaEl.parentNode.insertBefore(noticeEl, metaEl.nextSibling);
+          } else {
+            docWrap.insertBefore(noticeEl, docWrap.firstChild);
+          }
+        }
+        var msg = dict["doc.fallbackNotice"] || "";
+        if (msg) {
+          noticeEl.textContent = msg;
+          noticeEl.style.display = "block";
+        } else {
+          noticeEl.style.display = "none";
+        }
+      }
 
     if (updateURL && window.history && window.history.replaceState) {
       var url = new URL(window.location.href);
