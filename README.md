@@ -1,4 +1,4 @@
-# AG 助手（AG Helper）v2.3
+# AI 助手（AgentDeck）v2.4
 
 **零知识密文远程控制台 · 适配 Antigravity / OpenAI Codex / ACP 的独立 Mac 插件 + iOS / iPadOS 原生应用（支持纯 5G 实时密文中继、手机端实时审批、0 额度本机快捷命令与九语种界面）**
 

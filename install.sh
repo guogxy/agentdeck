@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# AG 助手 (AG Helper) Independent Mac Plugin for Antigravity — 1-Line Installer
+# AI 助手 (AgentDeck) Independent Mac Plugin for Antigravity — 1-Line Installer
 # Usage: curl -fsSL https://guogxy.github.io/agentdeck/install.sh | bash
 
 REPO="guogxy/agentdeck"
@@ -51,9 +51,9 @@ cleanup() {
 trap cleanup EXIT
 
 if [[ "$IS_ZH" -eq 1 ]]; then
-  info "正在下载 AG 助手 独立插件通用安装包（适配 Antigravity，支持 Apple 芯片与 Intel）…"
+  info "正在下载 AI 助手 独立插件通用安装包（适配 Antigravity，支持 Apple 芯片与 Intel）…"
 else
-  info "Downloading AG Helper independent macOS plugin bundle for Antigravity (arm64 + x86_64)..."
+  info "Downloading AgentDeck independent macOS plugin bundle for Antigravity (arm64 + x86_64)..."
 fi
 
 curl -fsSL "${DOWNLOAD_BASE}/${ARCHIVE_NAME}" -o "${TMP_DIR}/${ARCHIVE_NAME}"
@@ -160,7 +160,7 @@ fi
 
 echo ""
 if [[ "$IS_ZH" -eq 1 ]]; then
-  ok "AG 助手 独立插件已安装至：${TARGET_DIR}"
+  ok "AI 助手 独立插件已安装至：${TARGET_DIR}"
   case "$DAEMON_MODE" in
     bootstrap_ok)
       ok "已配置当前登录用户的 macOS LaunchAgent 守护服务（用户登录后自启 + KeepAlive 异常退出恢复）"
@@ -178,13 +178,14 @@ if [[ "$IS_ZH" -eq 1 ]]; then
       warn "当前会话未能注册 LaunchAgent，已回退为当次临时后台启动（PID: ${FALLBACK_PID}），注销或重启系统后不保证自动恢复"
       ;;
   esac
-  echo "  1. 打开电脑上的 Antigravity 应用（如已打开，插件会自动发现）"
-  echo "  2. 点击左侧边栏「手机配对」图标（或在任意对话输入 /mobile-remote，一键同步最新会话端口并弹出二维码）"
-  echo "  3. 打开 iPhone / iPad 上的 AG 助手（AG Helper）扫码完成本地密钥绑定（支持局域网直连与纯 5G 实时密文中继）"
-  echo "  4. 随时运行以下命令查看守护进程与 Antigravity 会话连通诊断："
+  echo "  1. 直接用 iPhone / iPad 上的「AI 助手（AgentDeck）」扫描下方或刚弹出的二维码即可秒连！"
+  echo "  2. 也可随时在终端再次弹出配对二维码："
+  echo "     ${TARGET_DIR}/bin/agentdeck-mcp --open-pairing"
+  echo "  3. 打开 Antigravity 桌面端后，亦可在侧边栏「手机配对」或对话输入 /mobile-remote 刷新会话端口"
+  echo "  4. 随时运行以下命令查看守护进程与会话健康诊断："
   echo "     ${TARGET_DIR}/bin/agentdeck-mcp --diagnose"
 else
-  ok "AG Helper independent plugin installed to: ${TARGET_DIR}"
+  ok "AgentDeck independent plugin installed to: ${TARGET_DIR}"
   case "$DAEMON_MODE" in
     bootstrap_ok)
       ok "Registered user-session macOS LaunchAgent (${LAUNCH_LABEL}: post-login start + KeepAlive recovery)"
@@ -202,16 +203,21 @@ else
       warn "Could not register LaunchAgent in this session; started temporary background daemon (PID: ${FALLBACK_PID}) without reboot/logout persistence"
       ;;
   esac
-  echo "  1. Open Antigravity on your Mac (auto-discovered)"
-  echo "  2. Click '手机配对' in the left sidebar (or type /mobile-remote to sync the active session port and show the QR code)"
-  echo "  3. Scan the QR code with AG Helper on your iPhone or iPad to pair (LAN direct + 5G real-time encrypted relay)"
+  echo "  1. Scan the QR code printed below (or opened in your browser) with AgentDeck on iPhone/iPad!"
+  echo "  2. Re-open the pairing QR card anytime with:"
+  echo "     ${TARGET_DIR}/bin/agentdeck-mcp --open-pairing"
+  echo "  3. In Antigravity, you can also click '手机配对' in the sidebar or type /mobile-remote to sync ports"
   echo "  4. Run diagnostics anytime with:"
   echo "     ${TARGET_DIR}/bin/agentdeck-mcp --diagnose"
 fi
 
-# Run non-fatal post-install health check (prints zero secrets)
-sleep 0.6
+# Show scannable QR code immediately & run post-install health check (zero secrets logged)
+sleep 0.8
 if [[ -x "${TARGET_DIR}/bin/agentdeck-mcp" ]]; then
+  "${TARGET_DIR}/bin/agentdeck-mcp" --print-qr 2>/dev/null || true
+  if [[ -z "${SSH_CONNECTION:-}" ]] && [[ "${AGENTDECK_NO_BROWSER:-0}" != "1" ]]; then
+    "${TARGET_DIR}/bin/agentdeck-mcp" --open-pairing 2>/dev/null || true
+  fi
   echo ""
   "${TARGET_DIR}/bin/agentdeck-mcp" --diagnose 2>/dev/null || true
 fi
