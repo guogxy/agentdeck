@@ -131,8 +131,8 @@
     <div class="clause">
       <h2 class="lang-zh" lang="zh-CN">03 · 如何配置锁屏完成提醒与点击通知跳转？</h2>
       <h2 class="lang-en" lang="en">03 · How do I set up lock-screen push notifications?</h2>
-      <p class="lang-zh" lang="zh-CN">可使用 Bark、ntfy 或自定义 Webhook：以 Bark 为例，在 iPhone 安装 Bark 后复制你的推送地址或设备密钥，填入 AI 助手「主机与配对 → 零服务器通知推送」并点击「保存并发送测试通知」。配置生效后，Mac 上的独立 AI 助手插件会在任务完成或待审批时直接发送仅含事件标题与会话深链的通知，点击横幅即可跳转对应会话。</p>
-      <p class="lang-en" lang="en">Install Bark (or configure ntfy / a custom Webhook) on your iPhone, paste your endpoint into "Hosts &amp; Pairing → Zero-Server Push" in AgentDeck, and tap "Save &amp; Send Test". The independent AgentDeck plugin on your Mac sends event titles and <code>agentdeck://session/...</code> deep links directly to your endpoint upon task completion or pending approval.</p>
+      <p class="lang-zh" lang="zh-CN">可使用内置零知识 APNs 唤醒通知，或使用 Bark、ntfy、自定义 Webhook：以 Bark 为例，在 iPhone 安装 Bark 后复制你的推送地址或设备密钥，填入 AI 助手「设备 → 隐私优先锁屏通知推送」并点击「保存并发送测试通知」。配置生效后，Mac 上的独立 AI 助手插件会在任务完成或待审批时发送脱敏提醒与会话深链，点击横幅即可跳转对应会话。</p>
+      <p class="lang-en" lang="en">Enable built-in zero-knowledge APNs wake alerts or paste your Bark / ntfy / custom Webhook endpoint into "Devices → Privacy-First Lock-Screen Push" in AgentDeck and tap "Save &amp; Send Test". The independent AgentDeck plugin on your Mac sends sanitized event alerts and <code>agentdeck://session/...</code> deep links without source code bodies.</p>
     </div>
 
     <div class="clause">

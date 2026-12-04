@@ -37,12 +37,12 @@
   </header>
 
   <main class="doc-wrap">
-    <span class="doc-badge">PRIVACY POLICY · v2.4</span>
+    <span class="doc-badge">PRIVACY POLICY · v2.5</span>
     <h1 class="lang-zh" lang="zh-CN">隐私政策</h1>
     <h1 class="lang-en" lang="en">Privacy Policy</h1>
     <div class="doc-meta">
-      <span class="lang-zh" lang="zh-CN">更新日期：2026-12-04 · 版本：2.4 · 适用应用：AI 助手（AgentDeck） · 正文语言：简体中文（zh-CN）</span>
-      <span class="lang-en" lang="en">Last Updated: December 4, 2026 · Version: 2.4 · App: AgentDeck (AI 助手) · Body language: English (en)</span>
+      <span class="lang-zh" lang="zh-CN">更新日期：2026-12-04 · 版本：2.5 · 适用应用：AI 助手（AgentDeck） · 正文语言：简体中文（zh-CN）</span>
+      <span class="lang-en" lang="en">Last Updated: December 4, 2026 · Version: 2.5 · App: AgentDeck (AI 助手) · Body language: English (en)</span>
     </div>
     <div class="lang-fallback-banner" data-fallback-notice hidden></div>
 
@@ -105,15 +105,15 @@
     <div class="clause">
       <h2 class="lang-zh" lang="zh-CN">四、可选推送通道说明</h2>
       <h2 class="lang-en" lang="en">4. Optional Push Gateways</h2>
-      <p class="lang-zh" lang="zh-CN">若你主动配置 Bark、ntfy.sh 或企业 Webhook 地址，Mac 上的独立 AI 助手插件会在事件触发时直接向你填写的地址发送仅包含任务标题与 <code>agentdeck://session/...</code> 本地跳转链接的通知请求，不包含源代码差异或完整对话正文。</p>
-      <p class="lang-en" lang="en">If you configure a custom Bark, ntfy.sh, or Webhook URL, the independent AgentDeck plugin on your Mac sends event titles and local <code>agentdeck://session/...</code> deep links directly to your chosen endpoint—never source code diffs or conversation transcripts.</p>
+      <p class="lang-zh" lang="zh-CN">若你启用内置零知识 APNs 唤醒通知，系统仅向 Apple 推送通道转发不包含源码、文件名或提示词正文的通用状态唤醒提示；若你主动配置 Bark、ntfy.sh 或企业 Webhook 地址，Mac 上的独立 AI 助手插件会在事件触发时直接向你填写的地址发送仅包含任务标题与 <code>agentdeck://session/...</code> 本地跳转链接的通知请求，不包含源代码差异或完整对话正文。</p>
+      <p class="lang-en" lang="en">If you opt into built-in zero-knowledge APNs wake alerts, only generic status wake alerts without source code, filenames, or prompt contents are dispatched via Apple Push Notification service. If you configure a custom Bark, ntfy.sh, or Webhook URL, the independent AgentDeck plugin on your Mac sends event titles and local <code>agentdeck://session/...</code> deep links directly to your chosen endpoint—never source code diffs or conversation transcripts.</p>
     </div>
 
     <div class="clause">
-      <h2 class="lang-zh" lang="zh-CN">五、数据存储、密钥轮换与删除</h2>
+      <h2 class="lang-zh" lang="zh-CN">五、数据存储、密钥轮换与一键清除</h2>
       <h2 class="lang-en" lang="en">5. Data Retention, Key Rotation &amp; Deletion</h2>
-      <p class="lang-zh" lang="zh-CN">配对主机凭证与推送配置保存在你的设备本地。你可随时在手机端左滑移除已保存主机，或在电脑侧边栏点击「更换配对密钥」立即使旧配对凭证失效；卸载应用将清除手机本地存储的数据。</p>
-      <p class="lang-en" lang="en">Pairing credentials and push preferences reside locally on your devices. Swipe to delete any paired host on iOS, or click "Rotate Pairing Key" on your Mac to immediately invalidate prior credentials. Uninstalling the app removes local app data.</p>
+      <p class="lang-zh" lang="zh-CN">配对主机凭证、中继配置与推送偏好仅保存在你的设备本地。你可随时在手机端左滑移除已保存主机、在「关于 AI 助手 → 本地数据控制」一键清除本机全部配对与缓存数据，或在电脑端更换配对密钥立即使旧配对凭证失效；卸载应用将清除手机本地存储的数据。</p>
+      <p class="lang-en" lang="en">Pairing credentials, relay overrides, and push preferences reside locally on your devices. Swipe to delete any paired host, tap "Clear All Local Data" inside About AgentDeck to wipe all locally stored credentials and caches immediately, or rotate your pairing key on Mac to invalidate prior pairings. Uninstalling the app removes local app data.</p>
     </div>
 
     <div class="clause">

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title data-i18n="page.title.home">AI 助手 — 适配 Antigravity 的移动远程控制台</title>
-  <meta name="description" content="AgentDeck (AI 助手) — Zero-server mobile remote console with an independent Mac plugin for Antigravity. Local encryption for session and command contents over LAN/Tailscale and iCloud sync, localized in 9 languages." />
+  <meta name="description" content="AgentDeck (AI 助手) — Independent mobile remote console with a Mac plugin for Antigravity, Codex CLI, Claude Code, and ACP. On-device X25519 + AES-256-GCM encryption across LAN/Tailscale direct sockets, open-source zero-knowledge blind-forwarding 5G relay, and personal iCloud sync." />
   <link rel="icon" type="image/png" href="assets/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/site.css" />
@@ -51,7 +51,7 @@
           </h1>
 
           <p class="hero-lead" data-i18n="hero.lead">
-            无需购买域名或租用开发者中继服务器。通过一行命令在 Mac 上安装独立的 AI 助手插件（适配 Antigravity）：同一网络下走局域网或 Tailscale 点对点直连，外出时通过 Apple iCloud 加密同步会话与命令内容，并可手动打开 Google 官方远程网页入口。
+            无需自建数据库或复杂内网穿透。通过一行命令在 Mac 上安装独立的 AI 助手插件（适配 Antigravity、Codex CLI、Claude Code 与 ACP）：同网络下走局域网或 Tailscale 点对点直连，出门 5G 自动接入开源零知识盲转发加密中继（仅内存转发密文、零落盘、可自托管或关闭），并以 Apple iCloud 加密同步兜底。
           </p>
 
           <div class="install-wrap">
@@ -70,7 +70,7 @@
 
           <div class="status-line">
             <span class="status-dot"></span>
-            <span data-i18n="hero.status">支持 iOS / iPadOS 18+ · 9 国语言界面 · 无开发者中继服务器 · 零追踪 SDK</span>
+            <span data-i18n="hero.status">支持 iOS / iPadOS 18+ · 9 国语言界面 · 零知识盲转发密文中继 · 零追踪 SDK</span>
           </div>
         </div>
 
@@ -82,8 +82,8 @@
               <strong>X25519 + AES-256-GCM</strong>
             </div>
             <div class="telemetry-chip bottom-right">
-              <span class="mono-label">AWAY SYNC</span>
-              <strong data-i18n="hero.outdoor">iCloud 加密同步</strong>
+              <span class="mono-label">5G ZK RELAY</span>
+              <strong data-i18n="hero.outdoor">零知识 5G 实时密文中继</strong>
             </div>
           </div>
         </div>
@@ -108,8 +108,8 @@
 
           <article class="cap-card">
             <span class="num-pill">02</span>
-            <h3 data-i18n="cap.2.t">Apple iCloud 加密同步</h3>
-            <p data-i18n="cap.2.d">局域网或 Tailscale 不可达时，登录同一 Apple 账号的设备可通过个人 iCloud 同步在本机经 AES-256-GCM 加密的会话与命令内容（记录标识、设备名与时间戳等路由元数据非密文）。</p>
+            <h3 data-i18n="cap.2.t">零知识 5G 实时密文中继 + iCloud 兜底</h3>
+            <p data-i18n="cap.2.d">离开 Wi-Fi 时自动通过开源 Cloudflare Workers 休眠中继盲转发在本机以 X25519 + AES-256-GCM 加密后的密文帧（仅内存转发、零数据库落盘、支持自定义域名或关闭），并以个人 iCloud 加密同步作为离线兜底。</p>
           </article>
 
           <article class="cap-card">
@@ -132,8 +132,8 @@
 
           <article class="cap-card">
             <span class="num-pill">06</span>
-            <h3 data-i18n="cap.6.t">零中继服务器锁屏推送直跳</h3>
-            <p data-i18n="cap.6.d">支持 Bark、ntfy 与自定义 Webhook，由你的 Mac 直接向所填地址发送仅含事件标题与会话深链的提醒，点击横幅可跳转对应会话。</p>
+            <h3 data-i18n="cap.6.t">隐私优先锁屏推送直跳</h3>
+            <p data-i18n="cap.6.d">支持零知识 APNs 唤醒通知以及 Bark、ntfy 与自定义 Webhook，仅发送脱敏事件状态或标题摘要与本地会话深链，绝不外泄源代码与提示词正文。</p>
           </article>
         </div>
       </div>
@@ -144,27 +144,27 @@
       <div class="container">
         <div class="section-head">
           <div class="kicker" data-i18n="arch.kicker">连接与访问方式</div>
-          <h2 data-i18n="arch.h2">直连流式、iCloud 加密同步与手动网页入口各司其职。</h2>
-          <p data-i18n="arch.sub">扫码完成本地密钥绑定后，AI 助手优先尝试局域网或 Tailscale 直连，不可达时回退至 iCloud 加密同步；Google 官方远程网页则作为独立标签页供你随时手动打开。</p>
+          <h2 data-i18n="arch.h2">局域网直连、零知识 5G 密文中继与 iCloud / Safari 网页各司其职。</h2>
+          <p data-i18n="arch.sub">扫码完成本地密钥绑定后，AI 助手并行竞速局域网 / Tailscale 直连与零知识 5G 实时密文中继，回家连上 Wi-Fi 后静默升回局域网；同时提供 iCloud 加密同步兜底与系统安全浏览器手动网页入口。</p>
         </div>
 
         <div class="channel-grid">
           <div class="channel-card">
             <span class="channel-tag">MODE A · LAN / TAILSCALE</span>
             <h3 data-i18n="arch.a.t">局域网与 Tailscale 点对点直连</h3>
-            <p data-i18n="arch.a.d">同一局域网下通过 Apple Bonjour 发现设备（或连接已配置的 Tailscale 地址）建立本地 WebSocket 连接；完成明文握手协商后，会话与命令内容均经 AES-256-GCM 加密流式传输。</p>
+            <p data-i18n="arch.a.d">同一局域网下通过 Apple Bonjour 发现设备（或连接已配置的 Tailscale 地址）建立本地 WebSocket 连接；完成握手协商后，会话与命令内容均经 AES-256-GCM 加密流式传输。</p>
           </div>
 
           <div class="channel-card">
-            <span class="channel-tag">MODE B · ICLOUD ENCRYPTED SYNC</span>
-            <h3 data-i18n="arch.b.t">Apple iCloud 加密同步</h3>
-            <p data-i18n="arch.b.d">直连不可达时自动切换：会话快照、会话详情与一次性椭圆曲线前向保密命令的正文均在本机加密后再写入个人 iCloud；外层记录 ID、设备名称与时间戳等同步元数据以明文保存，配对令牌本身不上传。</p>
+            <span class="channel-tag">MODE B · 5G ZK RELAY &amp; ICLOUD</span>
+            <h3 data-i18n="arch.b.t">零知识 5G 实时密文中继 + iCloud 兜底</h3>
+            <p data-i18n="arch.b.d">外出切至 5G 时毫秒级自动切入开源零知识盲转发中继（仅在内存中转发经本机加密的密文帧，零数据库持久化，可绑定自有域名或关闭），并在不可达时回退至个人 iCloud 加密同步；光学配对令牌永不上传。</p>
           </div>
 
           <div class="channel-card">
-            <span class="channel-tag">MODE C · MANUAL OFFICIAL WEB</span>
-            <h3 data-i18n="arch.c.t">手动打开 Google 官方网页入口</h3>
-            <p data-i18n="arch.c.d">你可随时手动切至底部「远程」标签页打开 Antigravity 官方远程网页，并通过系统安全浏览器登录 Google 账号操作；该入口不参与 AI 助手加密通道的自动切换。</p>
+            <span class="channel-tag">MODE C · MANUAL SAFARI WEB</span>
+            <h3 data-i18n="arch.c.t">手动打开外部远程网页（系统安全浏览器）</h3>
+            <p data-i18n="arch.c.d">你可随时通过独立入口调用系统内置 Safari 安全浏览器（SFSafariViewController）手动访问外部官方远程网页；该入口与 AI 助手本地插件加密通道完全隔离，不参与自动切换。</p>
           </div>
         </div>
       </div>
@@ -220,7 +220,7 @@
         <div class="privacy-banner">
           <div>
             <h3 data-i18n="priv.h3">默认保护隐私，会话与命令正文在本机加密。</h3>
-            <p data-i18n="priv.p">光学配对令牌仅保存在你的手机与电脑本地，不上传云端；会话与命令正文在本机加密后再传输或同步（握手参数与 iCloud 记录标识、设备名、时间戳等路由元数据除外）。无开发者服务器、无广告、无第三方统计 SDK。</p>
+            <p data-i18n="priv.p">光学配对令牌仅保存在你的手机与电脑本地，绝不上传云端；会话与命令正文在本机加密后再经局域网、开源零知识盲转发中继（仅内存转发、零存储、可自托管/关闭）或个人 iCloud 同步。无账号体系、无广告、无第三方统计 SDK。</p>
           </div>
           <a class="btn btn-secondary" href="privacy/" data-keep-lang data-i18n="priv.btn">阅读完整隐私政策 →</a>
         </div>
