@@ -1,5 +1,5 @@
 (function () {
-  var SUPPORTED = ["zh", "zh-Hant", "en", "fr", "it", "es", "de", "ru", "ja", "ko", "pt"];
+  var SUPPORTED = ["zh", "zh-Hant", "en", "ja", "es", "it", "fr", "de", "pt"];
   var INSTALL_CMD = "curl -fsSL https://guogxy.github.io/agentdeck/install.sh | bash";
 
   function normalizeLang(raw) {
@@ -15,8 +15,6 @@
     if (low.indexOf("fr") === 0) return "fr";
     if (low.indexOf("de") === 0) return "de";
     if (low.indexOf("pt") === 0) return "pt";
-    if (low.indexOf("ru") === 0) return "ru";
-    if (low.indexOf("ko") === 0) return "ko";
     if (low.indexOf("en") === 0) return "en";
     return null;
   }
@@ -35,11 +33,18 @@
 
   function applyLang(lang, updateURL) {
     var active = normalizeLang(lang) || "zh";
-    // For legacy .lang-zh / .lang-en prose blocks in legal subpages, map zh & zh-Hant -> zh, others -> en
+    // Subpages provide Simplified Chinese (zh-CN) and English (en) body copy; mark actual body language explicitly
     var blockMode = (active === "zh" || active === "zh-Hant") ? "zh" : "en";
+    var hasFallbackBlocks = document.querySelector(".lang-zh, .lang-en") !== null;
     document.documentElement.setAttribute("data-lang", blockMode);
     document.documentElement.setAttribute("data-ui-lang", active);
-    document.documentElement.setAttribute("lang", active === "zh" ? "zh-CN" : active);
+    if (hasFallbackBlocks) {
+      document.documentElement.setAttribute("lang", blockMode === "zh" ? "zh-CN" : "en");
+      document.documentElement.setAttribute("data-body-lang", blockMode === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("lang", active === "zh" ? "zh-CN" : active);
+      document.documentElement.setAttribute("data-body-lang", active === "zh" ? "zh-CN" : active);
+    }
 
     try {
       localStorage.setItem("agentdeck_lang", active);
@@ -50,7 +55,6 @@
       sel.value = active;
     }
 
-    // Apply 9-language dictionary keys if loaded
     var dict = (window.AGENTDECK_I18N && window.AGENTDECK_I18N[active]) ||
                (window.AGENTDECK_I18N && window.AGENTDECK_I18N["en"]);
     if (dict) {
@@ -61,30 +65,30 @@
           nodes[i].textContent = dict[k];
         }
       }
-    }
 
-      var noticeEl = document.getElementById("doc-fallback-notice");
-      var docWrap = document.querySelector(".doc-wrap");
-      if (docWrap) {
-        if (!noticeEl) {
-          noticeEl = document.createElement("div");
-          noticeEl.id = "doc-fallback-notice";
-          noticeEl.className = "doc-fallback-notice";
-          var metaEl = docWrap.querySelector(".doc-meta");
-          if (metaEl && metaEl.parentNode) {
-            metaEl.parentNode.insertBefore(noticeEl, metaEl.nextSibling);
-          } else {
-            docWrap.insertBefore(noticeEl, docWrap.firstChild);
-          }
-        }
-        var msg = dict["doc.fallbackNotice"] || "";
-        if (msg) {
-          noticeEl.textContent = msg;
-          noticeEl.style.display = "block";
+      var fallbackBanners = document.querySelectorAll("[data-fallback-notice]");
+      var fallbackMsg = dict["doc.fallbackNotice"] || "";
+      for (var b = 0; b < fallbackBanners.length; b++) {
+        if (fallbackMsg) {
+          fallbackBanners[b].textContent = fallbackMsg;
+          fallbackBanners[b].setAttribute("lang", active);
+          fallbackBanners[b].hidden = false;
         } else {
-          noticeEl.style.display = "none";
+          fallbackBanners[b].textContent = "";
+          fallbackBanners[b].hidden = true;
         }
       }
+    }
+
+    // Explicitly annotate fallback prose nodes with their actual language attribute (zh-CN vs en)
+    var zhNodes = document.querySelectorAll(".lang-zh");
+    for (var z = 0; z < zhNodes.length; z++) {
+      if (!zhNodes[z].hasAttribute("lang")) zhNodes[z].setAttribute("lang", "zh-CN");
+    }
+    var enNodes = document.querySelectorAll(".lang-en");
+    for (var e = 0; e < enNodes.length; e++) {
+      if (!enNodes[e].hasAttribute("lang")) enNodes[e].setAttribute("lang", "en");
+    }
 
     if (updateURL && window.history && window.history.replaceState) {
       var url = new URL(window.location.href);

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh">
+<html lang="zh-CN" data-lang="zh" data-ui-lang="zh" data-body-lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>隐私政策: AgentDeck Privacy Policy</title>
+  <title data-i18n="page.title.privacy">隐私政策 · AG 助手</title>
   <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
   <link rel="stylesheet" href="../assets/site.css" />
   <script src="../assets/i18n.js"></script>
@@ -13,8 +13,8 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand-link" href="../" data-keep-lang>
-        <img class="brand-icon" src="../assets/app-icon-512.png" alt="AgentDeck Icon" />
-        <span>AgentDeck</span>
+        <img class="brand-icon" src="../assets/app-icon-512.png" alt="AG Helper Icon" />
+        <span data-i18n="brand.name">AG 助手</span>
       </a>
       <nav class="nav-links">
         <a href="../" data-keep-lang data-i18n="nav.home">首页</a>
@@ -25,13 +25,11 @@
           <option value="zh">简体中文</option>
           <option value="zh-Hant">繁體中文</option>
           <option value="en">English</option>
-          <option value="fr">Français</option>
-          <option value="it">Italiano</option>
-          <option value="es">Español</option>
-          <option value="de">Deutsch</option>
-          <option value="ru">Русский</option>
           <option value="ja">日本語</option>
-          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
           <option value="pt">Português</option>
         </select>
       </nav>
@@ -39,90 +37,101 @@
   </header>
 
   <main class="doc-wrap">
-    <span class="doc-badge">PRIVACY POLICY: v2.0</span>
-    <h1 class="lang-zh">隐私政策</h1>
-    <h1 class="lang-en">Privacy Policy</h1>
+    <span class="doc-badge">PRIVACY POLICY · v2.3</span>
+    <h1 class="lang-zh" lang="zh-CN">隐私政策</h1>
+    <h1 class="lang-en" lang="en">Privacy Policy</h1>
     <div class="doc-meta">
-      <span class="lang-zh">生效日期：2026-11-30: 版本：2.0</span>
-      <span class="lang-en">Effective Date: November 30, 2026: Version: 2.0</span>
+      <span class="lang-zh" lang="zh-CN">更新日期：2026-12-04 · 版本：2.3 · 适用应用：AG 助手（AG Helper） · 正文语言：简体中文（zh-CN）</span>
+      <span class="lang-en" lang="en">Last Updated: December 4, 2026 · Version: 2.3 · App: AG Helper (AG 助手) · Body language: English (en)</span>
     </div>
+    <div class="lang-fallback-banner" data-fallback-notice hidden></div>
 
     <div class="highlight-box">
-      <h2 class="lang-zh">核心隐私承诺</h2>
-      <h2 class="lang-en">Core Privacy Commitments</h2>
-      <ul class="lang-zh">
-        <li><strong>无开发者服务器</strong>：AgentDeck 不设任何自建中继服务器或云端后台，我们无法接触你的代码、提示词或会话记录。</li>
-        <li><strong>全程端到端加密</strong>：所有局域网、异地组网与苹果 iCloud 同步数据均采用 <code>X25519 + HKDF-SHA256 + AES-256-GCM</code> 端到端加密。</li>
-        <li><strong>无账号、无广告、无追踪</strong>：无需注册账号，不包含任何第三方分析统计、崩溃上传或广告追踪 SDK。</li>
+      <h2 class="lang-zh" lang="zh-CN">核心隐私说明</h2>
+      <h2 class="lang-en" lang="en">Core Privacy Summary</h2>
+      <ul class="lang-zh" lang="zh-CN">
+        <li><strong>零知识盲转发与零会话落盘</strong>：AG 助手不设任何用户账号库或明文后台；跨网实时通信采用开源可自托管的零知识 WebSocket 密文中继（仅在内存中盲转发经设备本地加密后的密文帧，不持有解密密钥、不落盘存储任何会话或命令内容）。</li>
+        <li><strong>会话与命令正文在本机端到端加密（明确区分密文与元数据）</strong>：经核实的会话快照、会话详情与远程命令正文在通过局域网 / Tailscale、零知识实时密文中继传输或写入个人 iCloud 加密同步兜底前，均在设备本地采用 <code>X25519 + HKDF-SHA256 + AES-256-GCM</code> 加密；初始握手协商帧（<code>HandshakeHello</code> / <code>HandshakeAck</code>）、哈希房间路由标识及 iCloud 外层记录元数据并非密文，光学配对令牌（<code>pairingToken</code>）永不上传。</li>
+        <li><strong>无账号、无广告、无追踪</strong>：无需注册 AG 助手账号，不包含任何第三方分析统计、崩溃上传或广告追踪 SDK。</li>
       </ul>
-      <ul class="lang-en">
-        <li><strong>Zero Developer Servers</strong>: AgentDeck operates no backend or relay servers; we never see your source code, prompts, or conversation logs.</li>
-        <li><strong>End-to-End Encrypted</strong>: Every payload across LAN, Tailscale, and Apple iCloud is sealed with <code>X25519 + HKDF-SHA256 + AES-256-GCM</code>.</li>
-        <li><strong>Zero Accounts, Ads, or Trackers</strong>: No registration required, and zero third-party analytics, telemetry, or advertising SDKs are included.</li>
+      <ul class="lang-en" lang="en">
+        <li><strong>Zero-Knowledge Blind Forwarding &amp; Zero Payload Storage</strong>: AG Helper maintains no user databases or plaintext backends; cross-network real-time access uses an open-source, self-hostable zero-knowledge WebSocket relay that forwards already-encrypted frames purely in memory without decryption keys or payload persistence.</li>
+        <li><strong>On-Device Encryption for Session &amp; Command Contents (Clear Metadata Boundary)</strong>: Verified session snapshots, session details, and remote command contents are encrypted on-device with <code>X25519 + HKDF-SHA256 + AES-256-GCM</code> before LAN/Tailscale transit, zero-knowledge real-time relay forwarding, or personal iCloud encrypted sync fallback; initial handshake frames, hashed room routing tags, and outer iCloud record metadata are not ciphertext, and the optical pairing token itself is never uploaded.</li>
+        <li><strong>Zero Accounts, Ads, or Trackers</strong>: No AG Helper account registration required, and zero third-party analytics, telemetry, or advertising SDKs are included.</li>
       </ul>
     </div>
 
     <div class="clause">
-      <h2 class="lang-zh">一、适用范围</h2>
-      <h2 class="lang-en">1. Scope</h2>
-      <p class="lang-zh">本隐私政策适用于 AgentDeck iOS / iPadOS 客户端、Antigravity 内置配对插件及本官方网站。</p>
-      <p class="lang-en">This Privacy Policy applies to the AgentDeck iOS / iPadOS app, the AgentDeck built-in plugin for Antigravity, and this official website.</p>
+      <h2 class="lang-zh" lang="zh-CN">一、适用范围</h2>
+      <h2 class="lang-en" lang="en">1. Scope</h2>
+      <p class="lang-zh" lang="zh-CN">本隐私政策适用于 AG 助手（AG Helper）iOS / iPadOS 客户端、适配 Antigravity 的独立 AG 助手插件及本官方网站。</p>
+      <p class="lang-en" lang="en">This Privacy Policy applies to the AG Helper iOS / iPadOS app, the independent AG Helper plugin for Antigravity, and this official website.</p>
     </div>
 
     <div class="clause">
-      <h2 class="lang-zh">二、系统权限用途说明</h2>
-      <h2 class="lang-en">2. Device Permissions &amp; Purpose</h2>
-      <ul class="lang-zh">
-        <li><strong>相机权限（NSCameraUsageDescription）</strong>：仅用于扫描电脑端显示的光学配对二维码，不在本地存储或上传任何图像。</li>
-        <li><strong>本地网络权限（NSLocalNetworkUsageDescription）</strong>：用于通过 Apple Bonjour 在同一无线网内发现电脑端并建立加密直连。</li>
+      <h2 class="lang-zh" lang="zh-CN">二、系统权限用途说明</h2>
+      <h2 class="lang-en" lang="en">2. Device Permissions &amp; Purpose</h2>
+      <ul class="lang-zh" lang="zh-CN">
+        <li><strong>相机权限（NSCameraUsageDescription）</strong>：仅用于扫描电脑端显示的光学配对二维码，不在本地存储或向开发者上传任何图像。</li>
+        <li><strong>面容 ID / 触控 ID 权限（NSFaceIDUsageDescription）</strong>：仅在你主动开启应用安全锁或敏感操作验证时，调用系统本地生物识别框架校验本人身份，生物特征数据不出系统安全隔区。</li>
+        <li><strong>本地网络权限（NSLocalNetworkUsageDescription）</strong>：用于通过 Apple Bonjour 在同一无线网内发现已配对电脑并建立本地连接。</li>
         <li><strong>麦克风与语音识别权限</strong>：仅在你主动点击麦克风按钮口述指令时调用系统原生语音转写，识别文本仅填入当前输入框，不向开发者发送任何音频。</li>
         <li><strong>本地通知权限</strong>：仅在你开启推送或测试提醒时按需请求，用于在待审批或任务完成时展示提醒与会话深链跳转。</li>
       </ul>
-      <ul class="lang-en">
-        <li><strong>Camera</strong>: Used solely to scan the optical pairing QR code displayed on your computer; no images or video frames are stored or transmitted.</li>
-        <li><strong>Local Network</strong>: Used exclusively for Apple Bonjour peer discovery and encrypted local WebSocket connections.</li>
+      <ul class="lang-en" lang="en">
+        <li><strong>Camera</strong>: Used to scan the optical pairing QR code displayed on your computer; no camera frames are sent to the developer.</li>
+        <li><strong>Face ID / Touch ID</strong>: Used locally via Apple's system authentication framework only when you enable the optional security lock or command approval verification.</li>
+        <li><strong>Local Network</strong>: Used for Apple Bonjour peer discovery and local WebSocket connections on your network.</li>
         <li><strong>Microphone &amp; Speech Recognition</strong>: Invoked only when you tap the microphone button to dictate a prompt via Apple's system recognizer.</li>
         <li><strong>Notifications</strong>: Requested on-demand when enabling alerts for pending tool approvals or completed tasks.</li>
       </ul>
     </div>
 
     <div class="clause">
-      <h2 class="lang-zh">三、苹果 iCloud 跨网同步与官方远程网页说明</h2>
-      <h2 class="lang-en">3. Apple iCloud Encrypted Sync &amp; Web Remote</h2>
-      <p class="lang-zh">当启用苹果 iCloud 跨网加密通道时，会话快照与远程指令在写入你的个人 iCloud 账户前已在设备本地使用光学配对密钥加密为 <code>AES-256-GCM</code> 密文信封；配对令牌本身永不上传至 iCloud。当你在「Antigravity 远程」标签页访问 Google 官方服务时，相关交互遵循 Google 隐私政策及系统 Safari 安全浏览规范。</p>
-      <p class="lang-en">When Apple iCloud Relay is enabled, snapshots and commands are encrypted locally into <code>AES-256-GCM</code> envelopes using your optical pairing secret before reaching your personal iCloud storage; the pairing token itself is never uploaded. Browsing inside the Official Web Remote tab is governed by Google's Privacy Policy and iOS Safari data store isolation.</p>
+      <h2 class="lang-zh" lang="zh-CN">三、局域网 / Tailscale、Apple iCloud 加密同步与手动网页入口的数据边界</h2>
+      <h2 class="lang-en" lang="en">3. LAN / Tailscale, Apple iCloud Encrypted Sync &amp; Manual Web Portal Scope</h2>
+      <ul class="lang-zh" lang="zh-CN">
+        <li><strong>在本机加密的正文内容</strong>：主机在线会话摘要快照（<code>HostSnapshot</code>）、完整会话详情（<code>AgentSessionDetail</code>）以及采用临时椭圆曲线密钥（<code>X25519 + HKDF-SHA256</code>）前向保密封装的远程命令内容（<code>BridgeClientMessage</code>）均在设备本地加密为 <code>AES-256-GCM</code> 密文后再经本地网络传输或写入你的个人 iCloud 账户；光学配对令牌（<code>pairingToken</code>）仅保存在本地设备，绝不上传至 iCloud。</li>
+        <li><strong>非密文的握手与记录元数据</strong>：在局域网 / Tailscale WebSocket 连接建立阶段，初始握手协商帧（<code>HandshakeHello</code> / <code>HandshakeAck</code>）为明文结构；在启用 Apple iCloud 加密同步时，CloudKit 记录及 iCloud Drive 同步信封的外层路由元数据——包括记录名称、<code>hostId</code>、<code>sessionId</code>、<code>commandId</code>、<code>deviceName</code>（电脑名称）、<code>protocolVersion</code>、命令临时公钥 <code>ephemeralPublicKey</code>、HMAC 校验值 <code>pairingProof</code> 及创建与更新时间戳（<code>createdAt</code> / <code>updatedAt</code>）——以非密文形式存储在你的个人 iCloud 容器或云盘目录中，用于设备间匹配与去重。</li>
+        <li><strong>手动打开的 Google 官方远程网页入口</strong>：底部「Antigravity 远程」标签页为独立于 AG 助手插件通道的手动网页入口。仅当你主动切换并打开该网页时，通过系统安全浏览器（<code>SFSafariViewController</code>）访问 Google 官方服务，相关身份认证与网页交互受 Google 隐私政策及 iOS Safari 隔离规范约束。</li>
+      </ul>
+      <ul class="lang-en" lang="en">
+        <li><strong>Contents Encrypted Locally on Device</strong>: Host presence snapshots (<code>HostSnapshot</code>), full session details (<code>AgentSessionDetail</code>), and forward-secret ECDH remote command contents (<code>BridgeClientMessage</code>) are sealed locally on-device into <code>AES-256-GCM</code> ciphertext before LAN/Tailscale transmission or personal iCloud sync. Your optical <code>pairingToken</code> stays strictly on your paired devices and is never uploaded to iCloud.</li>
+        <li><strong>Plaintext Handshake &amp; Record Metadata</strong>: During LAN/Tailscale WebSocket setup, initial handshake frames (<code>HandshakeHello</code> / <code>HandshakeAck</code>) are unencrypted JSON. When Apple iCloud Encrypted Sync is enabled, outer CloudKit record and iCloud Drive envelope routing fields—record names, <code>hostId</code>, <code>sessionId</code>, <code>commandId</code>, <code>deviceName</code>, <code>protocolVersion</code>, <code>ephemeralPublicKey</code>, <code>pairingProof</code>, and <code>createdAt</code> / <code>updatedAt</code> timestamps—are stored unencrypted inside your personal iCloud account for routing and deduplication.</li>
+        <li><strong>Manually Opened Google Official Web Portal</strong>: The "Antigravity Remote" tab is a manual web entry separate from AG Helper's plugin channels. When you manually open it, browsing runs inside <code>SFSafariViewController</code> and is governed by Google's Privacy Policy and iOS Safari data isolation.</li>
+      </ul>
     </div>
 
     <div class="clause">
-      <h2 class="lang-zh">四、可选推送通道说明</h2>
-      <h2 class="lang-en">4. Optional Push Gateways</h2>
-      <p class="lang-zh">若你主动配置 Bark、ntfy.sh 或企业 Webhook 地址，电脑插件会在事件触发时直接向你填写的地址发送仅包含任务标题与 <code>agentdeck://session/...</code> 本地跳转链接的通知请求，不包含任何源代码差异或完整对话正文。</p>
-      <p class="lang-en">If you configure a custom Bark, ntfy.sh, or Webhook URL, your Mac sends minimal event titles and local <code>agentdeck://session/...</code> deep links directly to your chosen endpoint, never source code diffs or conversation transcripts.</p>
+      <h2 class="lang-zh" lang="zh-CN">四、可选推送通道说明</h2>
+      <h2 class="lang-en" lang="en">4. Optional Push Gateways</h2>
+      <p class="lang-zh" lang="zh-CN">若你主动配置 Bark、ntfy.sh 或企业 Webhook 地址，Mac 上的独立 AG 助手插件会在事件触发时直接向你填写的地址发送仅包含任务标题与 <code>agentdeck://session/...</code> 本地跳转链接的通知请求，不包含源代码差异或完整对话正文。</p>
+      <p class="lang-en" lang="en">If you configure a custom Bark, ntfy.sh, or Webhook URL, the independent AG Helper plugin on your Mac sends event titles and local <code>agentdeck://session/...</code> deep links directly to your chosen endpoint—never source code diffs or conversation transcripts.</p>
     </div>
 
     <div class="clause">
-      <h2 class="lang-zh">五、数据存储、密钥轮换与删除</h2>
-      <h2 class="lang-en">5. Data Retention, Key Rotation &amp; Deletion</h2>
-      <p class="lang-zh">所有配对主机信息与推送配置仅保存在你的设备本地。你可随时在手机端左滑移除已保存主机，或在电脑侧边栏点击「更换配对密钥」立即吊销旧配对凭证；卸载应用将彻底清除手机本地存储的全部数据。</p>
-      <p class="lang-en">All pairing records and preferences reside locally on your devices. Swipe to delete any paired host on iOS, or click "Rotate Pairing Key" on your Mac to immediately invalidate prior credentials. Uninstalling the app removes all local data.</p>
+      <h2 class="lang-zh" lang="zh-CN">五、数据存储、密钥轮换与删除</h2>
+      <h2 class="lang-en" lang="en">5. Data Retention, Key Rotation &amp; Deletion</h2>
+      <p class="lang-zh" lang="zh-CN">配对主机凭证与推送配置保存在你的设备本地。你可随时在手机端左滑移除已保存主机，或在电脑侧边栏点击「更换配对密钥」立即使旧配对凭证失效；卸载应用将清除手机本地存储的数据。</p>
+      <p class="lang-en" lang="en">Pairing credentials and push preferences reside locally on your devices. Swipe to delete any paired host on iOS, or click "Rotate Pairing Key" on your Mac to immediately invalidate prior credentials. Uninstalling the app removes local app data.</p>
     </div>
 
     <div class="clause">
-      <h2 class="lang-zh">六、联系我们</h2>
-      <h2 class="lang-en">6. Contact Us</h2>
-      <p class="lang-zh">如对本隐私政策有任何疑问，请联系：<a href="mailto:guogxy@hotmail.com" style="color: var(--cyan);">guogxy@hotmail.com</a>。</p>
-      <p class="lang-en">For any privacy-related questions, please contact: <a href="mailto:guogxy@hotmail.com" style="color: var(--cyan);">guogxy@hotmail.com</a>.</p>
+      <h2 class="lang-zh" lang="zh-CN">六、联系我们</h2>
+      <h2 class="lang-en" lang="en">6. Contact Us</h2>
+      <p class="lang-zh" lang="zh-CN">如对本隐私政策有任何疑问，请联系：<a href="mailto:guogxy@hotmail.com" style="color: var(--cyan);">guogxy@hotmail.com</a>。</p>
+      <p class="lang-en" lang="en">For any privacy-related questions, please contact: <a href="mailto:guogxy@hotmail.com" style="color: var(--cyan);">guogxy@hotmail.com</a>.</p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© 2026 Xinyu Guo. AgentDeck.</div>
+      <div data-i18n="footer.copy">© 2026 Xinyu Guo · AG 助手（AG Helper）</div>
       <div class="footer-links">
-        <a href="../" data-keep-lang><span class="lang-zh">首页</span><span class="lang-en">Home</span></a>
-        <a href="../support/" data-keep-lang><span class="lang-zh">支持</span><span class="lang-en">Support</span></a>
-        <a href="../terms/" data-keep-lang><span class="lang-zh">条款</span><span class="lang-en">Terms</span></a>
-        <a href="../licenses/" data-keep-lang><span class="lang-zh">许可</span><span class="lang-en">Licenses</span></a>
+        <a href="../" data-keep-lang data-i18n="nav.home">首页</a>
+        <a href="../support/" data-keep-lang data-i18n="nav.support">支持</a>
+        <a href="../terms/" data-keep-lang data-i18n="nav.terms">条款</a>
+        <a href="../licenses/" data-keep-lang data-i18n="nav.licenses">许可</a>
       </div>
     </div>
   </footer>

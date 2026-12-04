@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh">
+<html lang="zh-CN" data-lang="zh" data-ui-lang="zh" data-body-lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>使用条款: AgentDeck Terms of Use</title>
+  <title data-i18n="page.title.terms">使用条款 · AG 助手</title>
   <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
   <link rel="stylesheet" href="../assets/site.css" />
   <script src="../assets/i18n.js"></script>
@@ -13,8 +13,8 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand-link" href="../" data-keep-lang>
-        <img class="brand-icon" src="../assets/app-icon-512.png" alt="AgentDeck Icon" />
-        <span>AgentDeck</span>
+        <img class="brand-icon" src="../assets/app-icon-512.png" alt="AG Helper Icon" />
+        <span data-i18n="brand.name">AG 助手</span>
       </a>
       <nav class="nav-links">
         <a href="../" data-keep-lang data-i18n="nav.home">首页</a>
@@ -25,13 +25,11 @@
           <option value="zh">简体中文</option>
           <option value="zh-Hant">繁體中文</option>
           <option value="en">English</option>
-          <option value="fr">Français</option>
-          <option value="it">Italiano</option>
-          <option value="es">Español</option>
-          <option value="de">Deutsch</option>
-          <option value="ru">Русский</option>
           <option value="ja">日本語</option>
-          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
           <option value="pt">Português</option>
         </select>
       </nav>
@@ -39,44 +37,45 @@
   </header>
 
   <main class="doc-wrap">
-    <span class="doc-badge">TERMS OF USE: v2.0</span>
-    <h1 class="lang-zh">使用条款</h1>
-    <h1 class="lang-en">Terms of Use</h1>
+    <span class="doc-badge">TERMS OF USE · v2.3</span>
+    <h1 class="lang-zh" lang="zh-CN">使用条款</h1>
+    <h1 class="lang-en" lang="en">Terms of Use</h1>
     <div class="doc-meta">
-      <span class="lang-zh">生效日期：2026-11-30</span>
-      <span class="lang-en">Effective Date: November 30, 2026</span>
+      <span class="lang-zh" lang="zh-CN">更新日期：2026-12-04 · 适用应用：AG 助手（AG Helper） · 正文语言：简体中文（zh-CN）</span>
+      <span class="lang-en" lang="en">Last Updated: December 4, 2026 · App: AG Helper (AG 助手) · Body language: English (en)</span>
+    </div>
+    <div class="lang-fallback-banner" data-fallback-notice hidden></div>
+
+    <div class="clause">
+      <h2 class="lang-zh" lang="zh-CN">一、工具性质与授权控制责任</h2>
+      <h2 class="lang-en" lang="en">1. Nature of Tool &amp; User Responsibility</h2>
+      <p class="lang-zh" lang="zh-CN">AG 助手（AG Helper）是一款点对点移动远程控制台客户端。所有 AI 代理指令、文件读写与终端命令均在你本人拥有并授权的电脑环境上执行。请在批准任何代码修改或命令执行前仔细审阅差异与操作摘要，并对目标仓库做好版本控制备份。</p>
+      <p class="lang-en" lang="en">AG Helper is a peer-to-peer remote control client similar to an SSH console. All AI agent operations, file edits, and commands execute strictly on computer systems owned and authorized by you. Always review diffs and command summaries carefully and maintain version-control backups.</p>
     </div>
 
     <div class="clause">
-      <h2 class="lang-zh">一、工具性质与授权控制责任</h2>
-      <h2 class="lang-en">1. Nature of Tool &amp; User Responsibility</h2>
-      <p class="lang-zh">AgentDeck 是一款本地点对点远程控制台客户端，类似移动终端工具。所有 AI 代理指令、文件读写与终端命令均在你本人拥有并授权的电脑环境上执行。请在批准任何代码修改或命令执行前仔细审阅差异与操作摘要，并对目标仓库做好版本控制备份。</p>
-      <p class="lang-en">AgentDeck is a peer-to-peer remote control client similar to an SSH console. All AI agent operations, file edits, and commands execute strictly on computer systems owned and authorized by you. Always review diffs and command summaries carefully and maintain version-control backups.</p>
+      <h2 class="lang-zh" lang="zh-CN">二、独立第三方应用与商标声明</h2>
+      <h2 class="lang-en" lang="en">2. Independent Third-Party App &amp; Trademark Notice</h2>
+      <p class="lang-zh" lang="zh-CN">AG 助手（AG Helper）移动端应用及桌面端适配 Antigravity 的独立 AG 助手插件均为独立开发的第三方工具（非 Google 或 Antigravity 官方内置产品），兼容开放的 Agent Client Protocol（ACP）及插件扩展接口。文中提及的 Antigravity、Google、Apple、iCloud、Tailscale 等名称均为其各自权利人的商标或服务标识。</p>
+      <p class="lang-en" lang="en">The AG Helper mobile app and the independent AG Helper plugin for Antigravity are independently developed third-party tools (not official or built-in Google/Antigravity products), compatible with the Agent Client Protocol (ACP) and plugin extensibility interfaces. Antigravity, Google, Apple, iCloud, and Tailscale are trademarks of their respective owners.</p>
     </div>
 
     <div class="clause">
-      <h2 class="lang-zh">二、第三方平台独立性声明</h2>
-      <h2 class="lang-en">2. Independent Product Notice</h2>
-      <p class="lang-zh">AgentDeck 为独立开发的原生工具，兼容开放的 Agent Client Protocol（ACP）及 Antigravity 插件扩展接口。文中提及的 Antigravity、Google、Apple、iCloud、Tailscale 等名称均为其各自权利人的商标或服务标识。</p>
-      <p class="lang-en">AgentDeck is an independently engineered client compatible with the Agent Client Protocol (ACP) and Antigravity plugin extensibility interfaces. Antigravity, Google, Apple, iCloud, and Tailscale are trademarks of their respective owners.</p>
-    </div>
-
-    <div class="clause">
-      <h2 class="lang-zh">三、免责声明与适用范围</h2>
-      <h2 class="lang-en">3. Disclaimer of Warranties</h2>
-      <p class="lang-zh">本软件按「现状」提供，在适用法律允许的最大范围内，开发者不对因网络中断、第三方 AI 模型生成结果偏差或未备份工作区改动导致的间接损失承担责任。标准 Apple 终端用户许可协议（Licensed Application End User License Agreement）同时适用于通过 App Store 获取的版本。</p>
-      <p class="lang-en">The software is provided "as is" without warranties of any kind. To the maximum extent permitted by law, the developer shall not be liable for indirect damages arising from network interruptions or AI-generated code modifications. Apple's Standard EULA also applies to App Store distributions.</p>
+      <h2 class="lang-zh" lang="zh-CN">三、免责声明与适用范围</h2>
+      <h2 class="lang-en" lang="en">3. Disclaimer of Warranties</h2>
+      <p class="lang-zh" lang="zh-CN">本软件按「现状」提供，在适用法律允许的最大范围内，开发者不对因网络中断、守护进程未恢复、第三方 AI 模型生成结果偏差或未备份工作区改动导致的间接损失承担责任。标准 Apple 终端用户许可协议（Licensed Application End User License Agreement）同时适用于通过 App Store 获取的版本。</p>
+      <p class="lang-en" lang="en">The software is provided "as is" without warranties of any kind. To the maximum extent permitted by law, the developer shall not be liable for indirect damages arising from network interruptions, background daemon unavailability, or AI-generated code modifications. Apple's Standard EULA also applies to App Store distributions.</p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© 2026 Xinyu Guo. AgentDeck.</div>
+      <div data-i18n="footer.copy">© 2026 Xinyu Guo · AG 助手（AG Helper）</div>
       <div class="footer-links">
-        <a href="../" data-keep-lang><span class="lang-zh">首页</span><span class="lang-en">Home</span></a>
-        <a href="../support/" data-keep-lang><span class="lang-zh">支持</span><span class="lang-en">Support</span></a>
-        <a href="../privacy/" data-keep-lang><span class="lang-zh">隐私</span><span class="lang-en">Privacy</span></a>
-        <a href="../licenses/" data-keep-lang><span class="lang-zh">许可</span><span class="lang-en">Licenses</span></a>
+        <a href="../" data-keep-lang data-i18n="nav.home">首页</a>
+        <a href="../support/" data-keep-lang data-i18n="nav.support">支持</a>
+        <a href="../privacy/" data-keep-lang data-i18n="nav.privacy">隐私</a>
+        <a href="../licenses/" data-keep-lang data-i18n="nav.licenses">许可</a>
       </div>
     </div>
   </footer>

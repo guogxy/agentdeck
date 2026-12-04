@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# AgentDeck Antigravity Built-in Plugin — Zero-Xcode 1-Line Installer (with LaunchAgent KeepAlive)
+# AG 助手 (AG Helper) Independent Mac Plugin for Antigravity — 1-Line Installer
 # Usage: curl -fsSL https://guogxy.github.io/agentdeck/install.sh | bash
 
 REPO="guogxy/agentdeck"
@@ -27,6 +27,10 @@ ok() {
   printf "\033[1;32m✔\033[0m %s\n" "$1"
 }
 
+warn() {
+  printf "\033[1;33m⚠\033[0m %s\n" "$1" >&2
+}
+
 err() {
   printf "\033[1;31m✘\033[0m %s\n" "$1" >&2
   exit 1
@@ -47,9 +51,9 @@ cleanup() {
 trap cleanup EXIT
 
 if [[ "$IS_ZH" -eq 1 ]]; then
-  info "正在下载 AgentDeck 内置插件通用安装包（支持 Apple 芯片与 Intel）…"
+  info "正在下载 AG 助手 独立插件通用安装包（适配 Antigravity，支持 Apple 芯片与 Intel）…"
 else
-  info "Downloading AgentDeck universal macOS plugin bundle (arm64 + x86_64)..."
+  info "Downloading AG Helper independent macOS plugin bundle for Antigravity (arm64 + x86_64)..."
 fi
 
 curl -fsSL "${DOWNLOAD_BASE}/${ARCHIVE_NAME}" -o "${TMP_DIR}/${ARCHIVE_NAME}"
@@ -77,11 +81,13 @@ sleep 0.3
 rm -rf "$TARGET_DIR"
 mv "${TMP_DIR}/agentdeck" "$TARGET_DIR"
 chmod +x "${TARGET_DIR}/bin/agentdeck-mcp"
-if [[ -f "${TARGET_DIR}/scripts/capture_ls_env.sh" ]]; then
-  chmod +x "${TARGET_DIR}/scripts/capture_ls_env.sh"
-fi
+for script_file in "${TARGET_DIR}/scripts/"*; do
+  if [[ -f "$script_file" ]]; then
+    chmod +x "$script_file"
+  fi
+done
 
-# Register macOS LaunchAgent for auto-start at login + KeepAlive crash self-healing
+# Register user-session macOS LaunchAgent (active after macOS user login + KeepAlive recovery)
 cat > "$PLIST_PATH" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -114,25 +120,98 @@ EOF
 
 chmod 644 "$PLIST_PATH"
 
+DAEMON_MODE=""
+FALLBACK_PID=""
+
 if launchctl bootstrap "$GUI_DOMAIN" "$PLIST_PATH" 2>/dev/null; then
-  launchctl kickstart -k "${GUI_DOMAIN}/${LAUNCH_LABEL}" 2>/dev/null || true
+  if launchctl kickstart -k "${GUI_DOMAIN}/${LAUNCH_LABEL}" 2>/dev/null; then
+    DAEMON_MODE="bootstrap_ok"
+  else
+    DAEMON_MODE="bootstrap_kickstart_warn"
+    # Ensure a daemon instance is alive if kickstart failed right after bootstrap
+    if ! pgrep -f "${TARGET_DIR}/bin/agentdeck-mcp" >/dev/null 2>&1; then
+      nohup "${TARGET_DIR}/bin/agentdeck-mcp" --plugin-root "$TARGET_DIR" --daemon >>"${DATA_DIR}/daemon.log" 2>&1 &
+      FALLBACK_PID="$!"
+    fi
+  fi
 elif launchctl load -w "$PLIST_PATH" 2>/dev/null; then
-  :
+  sleep 0.3
+  if pgrep -f "${TARGET_DIR}/bin/agentdeck-mcp" >/dev/null 2>&1; then
+    DAEMON_MODE="legacy_load_ok"
+  else
+    DAEMON_MODE="legacy_load_warn"
+    nohup "${TARGET_DIR}/bin/agentdeck-mcp" --plugin-root "$TARGET_DIR" --daemon >>"${DATA_DIR}/daemon.log" 2>&1 &
+    FALLBACK_PID="$!"
+  fi
 else
-  nohup "${TARGET_DIR}/bin/agentdeck-mcp" --plugin-root "$TARGET_DIR" --daemon >/dev/null 2>&1 &
+  nohup "${TARGET_DIR}/bin/agentdeck-mcp" --plugin-root "$TARGET_DIR" --daemon >>"${DATA_DIR}/daemon.log" 2>&1 &
+  FALLBACK_PID="$!"
+  sleep 0.4
+  if [[ -n "$FALLBACK_PID" ]] && kill -0 "$FALLBACK_PID" 2>/dev/null; then
+    DAEMON_MODE="nohup_temporary"
+  else
+    if [[ "$IS_ZH" -eq 1 ]]; then
+      err "LaunchAgent 注册失败且临时后台进程未能启动，请检查日志：${DATA_DIR}/daemon.log"
+    else
+      err "LaunchAgent registration failed and temporary background daemon exited; check ${DATA_DIR}/daemon.log"
+    fi
+  fi
 fi
 
 echo ""
 if [[ "$IS_ZH" -eq 1 ]]; then
-  ok "AgentDeck 内置插件已安装至：${TARGET_DIR}"
-  ok "已配置 macOS 原生 LaunchAgent 守护服务（开机登录自启 + KeepAlive 崩溃秒级自愈）"
+  ok "AG 助手 独立插件已安装至：${TARGET_DIR}"
+  case "$DAEMON_MODE" in
+    bootstrap_ok)
+      ok "已配置当前登录用户的 macOS LaunchAgent 守护服务（用户登录后自启 + KeepAlive 异常退出恢复）"
+      ;;
+    bootstrap_kickstart_warn)
+      warn "LaunchAgent 配置已写入，但 launchctl kickstart 立即拉起返回异常；已检查后台进程（日志：${DATA_DIR}/daemon.log）"
+      ;;
+    legacy_load_ok)
+      ok "已通过兼容模式（launchctl load）配置当前登录用户的 macOS LaunchAgent 守护服务"
+      ;;
+    legacy_load_warn)
+      warn "已执行兼容模式 launchctl load，但未检测到守护进程自启，已补充启动临时后台进程（日志：${DATA_DIR}/daemon.log）"
+      ;;
+    nohup_temporary)
+      warn "当前会话未能注册 LaunchAgent，已回退为当次临时后台启动（PID: ${FALLBACK_PID}），注销或重启系统后不保证自动恢复"
+      ;;
+  esac
   echo "  1. 打开电脑上的 Antigravity 应用（如已打开，插件会自动发现）"
-  echo "  2. 点击左侧边栏「手机配对」图标（或在任意对话输入 /mobile-remote）"
-  echo "  3. 打开 iPhone / iPad 上的 AgentDeck 扫码，即可建立端到端加密直连！"
+  echo "  2. 点击左侧边栏「手机配对」图标（或在任意对话输入 /mobile-remote，一键同步最新会话端口并弹出二维码）"
+  echo "  3. 打开 iPhone / iPad 上的 AG 助手（AG Helper）扫码完成本地密钥绑定（支持局域网直连与纯 5G 实时密文中继）"
+  echo "  4. 随时运行以下命令查看守护进程与 Antigravity 会话连通诊断："
+  echo "     ${TARGET_DIR}/bin/agentdeck-mcp --diagnose"
 else
-  ok "AgentDeck plugin installed to: ${TARGET_DIR}"
-  ok "Registered macOS LaunchAgent (${LAUNCH_LABEL}: auto-start at login + KeepAlive crash recovery)"
-  echo "  1. Open Antigravity on your Mac (auto-discovered immediately)"
-  echo "  2. Click '手机配对' in the left sidebar (or type /mobile-remote)"
-  echo "  3. Scan the QR code with AgentDeck on your iPhone or iPad to connect!"
+  ok "AG Helper independent plugin installed to: ${TARGET_DIR}"
+  case "$DAEMON_MODE" in
+    bootstrap_ok)
+      ok "Registered user-session macOS LaunchAgent (${LAUNCH_LABEL}: post-login start + KeepAlive recovery)"
+      ;;
+    bootstrap_kickstart_warn)
+      warn "LaunchAgent plist was registered, but 'launchctl kickstart' returned non-zero; check ${DATA_DIR}/daemon.log"
+      ;;
+    legacy_load_ok)
+      ok "Registered user-session macOS LaunchAgent via legacy 'launchctl load'"
+      ;;
+    legacy_load_warn)
+      warn "Loaded plist via legacy 'launchctl load' with fallback process launch; check ${DATA_DIR}/daemon.log"
+      ;;
+    nohup_temporary)
+      warn "Could not register LaunchAgent in this session; started temporary background daemon (PID: ${FALLBACK_PID}) without reboot/logout persistence"
+      ;;
+  esac
+  echo "  1. Open Antigravity on your Mac (auto-discovered)"
+  echo "  2. Click '手机配对' in the left sidebar (or type /mobile-remote to sync the active session port and show the QR code)"
+  echo "  3. Scan the QR code with AG Helper on your iPhone or iPad to pair (LAN direct + 5G real-time encrypted relay)"
+  echo "  4. Run diagnostics anytime with:"
+  echo "     ${TARGET_DIR}/bin/agentdeck-mcp --diagnose"
+fi
+
+# Run non-fatal post-install health check (prints zero secrets)
+sleep 0.6
+if [[ -x "${TARGET_DIR}/bin/agentdeck-mcp" ]]; then
+  echo ""
+  "${TARGET_DIR}/bin/agentdeck-mcp" --diagnose 2>/dev/null || true
 fi
